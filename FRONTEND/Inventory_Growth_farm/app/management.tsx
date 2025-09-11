@@ -274,8 +274,8 @@ export default function InventoryManagement() {
             </View>
           </View>
 
-          {/* Stats Cards - responsive layout */}
-          <View style={[styles.statsPanel, width <= 768 && styles.statsPanelMobile]}>
+          {/* Stats Cards - ย้ายมาอยู่หลัง filters */}
+          <View style={styles.statsContainerTop}>
             <View style={styles.statsCard}>
               <Text style={styles.statsLabel}>SKI Total</Text>
               <Text style={styles.statsValue}>{totalSKU.toLocaleString()}</Text>
@@ -465,6 +465,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#388e3c', // สีเขียวเข้ม
     borderRightWidth: 1,
     borderRightColor: '#66bb6a',
+    minHeight: '100%',
   },
   sidebarHeader: {
     alignItems: 'center',
@@ -566,40 +567,49 @@ const styles = StyleSheet.create({
     flex: 1,
     fontSize: 14,
   },
-  statsPanel: {
-    position: 'absolute',
-    top: 80,
-    right: 20,
-    zIndex: 10,
+
+  statsContainerTop: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingHorizontal: 20,
+    paddingVertical: 16,
+    backgroundColor: '#f0f7f0',
+    marginBottom: 16,
+    gap: 16, // ระยะห่างระหว่าง card
   },
   statsCard: {
     backgroundColor: '#fff',
     padding: 16,
-    borderRadius: 8,
-    marginBottom: 8,
-    minWidth: 150,
-    elevation: 2,
+    borderRadius: 12,
+    minWidth: 140,
+    alignItems: 'center',
+    elevation: 3,
     shadowColor: '#4caf50',
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.1,
-    shadowRadius: 2,
-    borderLeftWidth: 3,
-    borderLeftColor: '#66bb6a', // เส้นขอบซ้ายสีเขียว
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.15,
+    shadowRadius: 4,
+    borderTopWidth: 4,
+    borderTopColor: '#66bb6a', // เส้นขอบบนสีเขียว
+    borderLeftWidth: 0, // ลบขอบซ้าย
   },
   statsLabel: {
     fontSize: 12,
     color: '#666',
     marginBottom: 4,
+    textAlign: 'center',
+    fontWeight: '500',
   },
   statsValue: {
     fontSize: 24,
     fontWeight: 'bold',
     color: '#2e7d32', // สีเขียวเข้ม
+    textAlign: 'center',
   },
   tableContainer: {
     flex: 1,
-    marginTop: 80,
     paddingHorizontal: 20,
+    paddingBottom: 20,
   },
   table: {
     backgroundColor: '#fff',
