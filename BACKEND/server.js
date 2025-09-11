@@ -29,8 +29,24 @@ app.use(helmet()); // Security headers
 app.use(compression()); // Gzip compression
 app.use(morgan('combined')); // Logging
 app.use(limiter); // Rate limiting
+
+// CORS configuration with multiple allowed origins
+const allowedOrigins = process.env.ALLOWED_ORIGINS 
+  ? process.env.ALLOWED_ORIGINS.split(',')
+  : ['http://localhost:3000', 'http://localhost:19006', 'exp://192.168.1.100:8081', 'http://localhost:30088', 'http://119.59.102.61:30088'];
+
 app.use(cors({
-  origin: process.env.FRONTEND_URL || 'http://localhost:8081',
+  origin: function (origin, callback) {
+    // Allow requests with no origin (like mobile apps or Postman)
+    if (!origin) return callback(null, true);
+    
+    if (allowedOrigins.indexOf(origin) !== -1) {
+      callback(null, true);
+    } else {
+      console.log('Blocked by CORS:', origin);
+      callback(new Error('Not allowed by CORS'));
+    }
+  },
   credentials: true
 }));
 app.use(express.json({ limit: '10mb' }));

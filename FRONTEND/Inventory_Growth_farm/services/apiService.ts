@@ -1,6 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-const API_BASE_URL = __DEV__ ? 'http://localhost:3000/api' : 'https://api.growthfarm.com/api';
+const API_BASE_URL = __DEV__ ? 'http://119.59.102.61:30088/api' : 'http://119.59.102.61:30088/api';
 
 interface ApiResponse<T> {
   success: boolean;

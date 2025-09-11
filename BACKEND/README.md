@@ -115,7 +115,7 @@ Growth Farm Backend เป็น REST API ที่พัฒนาด้วย N
 
 ### Base URL
 ```
-http://localhost:3000/api
+http://119.59.102.61:30088/api
 ```
 
 ### Authentication Endpoints
